@@ -55,8 +55,8 @@ suite('PipeManager', () => {
         const pipes = mgr.createPipes('testsession02', 1);
         const allPaths = pipes.flatMap((p) => [p.inPath, p.outPath]);
         mgr.cleanup();
-        for (const p of allPaths) {
-            assert.ok(!fs.existsSync(p), `${p} should be removed after cleanup`);
+        for (const filePath of allPaths) {
+            assert.ok(!fs.existsSync(filePath), `${filePath} should be removed after cleanup`);
         }
     });
 
@@ -90,10 +90,7 @@ suite('PipeManager', () => {
         // Second call with same session hash should succeed without error.
         const second = mgr.createPipes('stalesession1', 1);
         try {
-            for (const p of stale) {
-                // Previous paths are either replaced or removed.
-                assert.ok(true, `no error thrown for stale paths`);
-            }
+            assert.ok(stale.length > 0, 'first call produced FIFOs');
             assert.strictEqual(second.length, 1);
         } finally {
             mgr.cleanup();
