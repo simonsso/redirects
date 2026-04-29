@@ -1,0 +1,62 @@
+{
+    "name": "pipe-redirector",
+    "displayName": "Pipe Redirector",
+    "description": "Redirect named pipes (pipe:redirector-N) bidirectionally to VS Code Terminal tabs. Designed as an addon for any debugger.",
+    "version": "0.1.0",
+    "publisher": "fredrsim",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/simonsso/redirects"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Debuggers"
+    ],
+    "keywords": [
+        "debug",
+        "pipe",
+        "redirector",
+        "console",
+        "bidirectional",
+        "serial"
+    ],
+    "activationEvents": [
+        "onDebug"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "redirector.selectActive",
+                "title": "Select Active Redirector Terminal",
+                "category": "Redirector"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile",
+        "test": "node ./out/test/runTest.js",
+        "lint": "eslint 'src/**/*.ts' 'test/**/*.ts'",
+        "typecheck": "tsc --noEmit",
+        "package": "vsce package --no-dependencies",
+        "publish": "vsce publish --no-dependencies"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.6",
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.85.0",
+        "@typescript-eslint/eslint-plugin": "^7.0.0",
+        "@typescript-eslint/parser": "^7.0.0",
+        "@vscode/test-electron": "^2.3.8",
+        "@vscode/vsce": "^2.24.0",
+        "eslint": "^8.56.0",
+        "mocha": "^10.3.0",
+        "typescript": "^5.5.4"
+    }
+}
